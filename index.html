@@ -1,428 +1,150 @@
-﻿
 <!DOCTYPE html>
-
-<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta charset="utf-8" />
-    <title>My Website</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-            padding: 0;
-            margin: 0;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
-
-        /* Navigation */
-        .menu {
-            width: 100%;
-            background: #ffffff;
-            padding: 15px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-        }
-
-            .menu ul {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                flex-wrap: wrap;
-                gap: 15px 20px;
-                padding: 0;
-                margin: 0;
-            }
-
-                .menu ul li {
-                    list-style: none;
-                }
-
-                    .menu ul li a {
-                        display: block;
-                        text-decoration: none;
-                        color: #000;
-                        font-weight: bold;
-                        font-size: 16px;
-                        padding: 8px;
-                        border-radius: 6px;
-                        transition: all 0.3s ease;
-                    }
-
-                        .menu ul li a:hover {
-                            color: #007bff;
-                        }
-
-        /* Counter */
-        #countlabel {
-            display: block;
-            text-align: center;
-            font-size: clamp(5rem, 20vw, 10rem);
-            font-family: Helvetica, Arial, sans-serif;
-            margin: 30px 0;
-            overflow-wrap: anywhere;
-        }
-
-        /* Buttons */
-        #Btncontainer {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 0 15px 30px;
-        }
-
-        .buttons {
-            padding: 12px 22px;
-            font-size: 1.2rem;
-            color: white;
-            background-color: hsl(214, 100%, 74%);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            min-height: 48px;
-        }
-
-            .buttons:hover {
-                background-color: hsl(214, 100%, 56%);
-            }
-
-        /* Nachricht im geheimen Modus */
-        #nachricht {
-            display: none;
-            font-size: 25px;
-            margin-top: 30px;
-        }
-
-        body.geheim #nachricht {
-            display: block;
-        }
-
-        /* Geheimer Button */
-        .geheimer-button {
-            background: #050505;
-            color: #00ff66;
-            border: 2px solid #00ff66;
-            padding: 15px 30px;
-            font-size: 18px;
-            font-family: monospace;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            border-radius: 10px;
-            cursor: pointer;
-            box-shadow: 0 0 10px #00ff66;
-            transition: all 0.3s ease;
-        }
-
-            .geheimer-button:hover {
-                background: #00ff66;
-                color: #050505;
-                box-shadow: 0 0 25px #00ff66;
-                transform: scale(1.08);
-            }
-
-            .geheimer-button:active {
-                transform: scale(0.95);
-            }
-
-       
-
-        body.geheim {
-            background: #050505;
-            color: #00ff66;
-            font-family: monospace;
-        }
-
-            /* Navigation im geheimen Modus */
-            body.geheim .menu {
-                background: #050505;
-                box-shadow: 0 2px 10px rgba(0, 255, 102, 0.3);
-                border-bottom: 1px solid #00ff66;
-            }
-
-                body.geheim .menu ul li a {
-                    color: #00ff66;
-                    font-family: monospace;
-                    transition: all 0.3s ease;
-                }
-
-                    /* Links leuchten beim Hover grün */
-                    body.geheim .menu ul li a:hover {
-                        color: #050505;
-                        background-color: #00ff66;
-                        box-shadow: 0 0 8px #00ff66, 0 0 18px #00ff66, 0 0 30px rgba(0, 255, 102, 0.7);
-                        transform: scale(1.05);
-                    }
-
-            /* Counter im geheimen Modus */
-            body.geheim #countlabel {
-                color: #00ff66;
-                text-shadow: 0 0 10px #00ff66, 0 0 25px #00ff66, 0 0 45px rgba(0, 255, 102, 0.6);
-            }
-
-            /* Decrease, Reset und Increase im geheimen Modus */
-            body.geheim .buttons {
-                background-color: #050505;
-                color: #00ff66;
-                border: 2px solid #00ff66;
-                box-shadow: 0 0 10px rgba(0, 255, 102, 0.6);
-                font-family: monospace;
-                font-weight: bold;
-                transition: all 0.3s ease;
-            }
-
-                /* Buttons leuchten beim Hover stärker */
-                body.geheim .buttons:hover {
-                    background-color: #00ff66;
-                    color: #050505;
-                    box-shadow: 0 0 10px #00ff66, 0 0 25px #00ff66, 0 0 40px rgba(0, 255, 102, 0.7);
-                    transform: scale(1.05);
-                }
-
-                /* Effekt beim Klicken */
-                body.geheim .buttons:active {
-                    transform: scale(0.95);
-                    box-shadow: 0 0 5px #00ff66;
-                }
-
-       
-
-        @media (max-width: 600px) {
-            .menu {
-                padding: 10px;
-            }
-
-                .menu ul {
-                    display: grid;
-                    grid-template-columns: repeat(2, minmax(0, 1fr));
-                    gap: 8px;
-                }
-
-                    .menu ul li a {
-                        background: #f4f4f4;
-                        border-radius: 6px;
-                        padding: 12px 5px;
-                        font-size: 14px;
-                        overflow-wrap: anywhere;
-                    }
-
-            #countlabel {
-                font-size: clamp(4rem, 25vw, 7rem);
-                margin: 45px 0;
-            }
-
-            #Btncontainer {
-                flex-direction: column;
-                align-items: stretch;
-                padding: 0 25px 30px;
-                gap: 12px;
-            }
-
-            .buttons {
-                width: 100%;
-                min-height: 52px;
-                font-size: 1.15rem;
-            }
-
-            /* Handy: Links im geheimen Modus */
-            body.geheim .menu ul li a {
-                background: #050505;
-                color: #00ff66;
-                border: 1px solid rgba(0, 255, 102, 0.35);
-            }
-
-                body.geheim .menu ul li a:hover {
-                    background: #00ff66;
-                    color: #050505;
-                    box-shadow: 0 0 15px #00ff66;
-                }
-        }
-
-        #geheimInput {
-            position: fixed;
-            right: 12px;
-            bottom: 12px;
-            width: 28px;
-            height: 28px;
-            opacity: 0;
-            z-index: 1000;
-            border: 1px solid transparent;
-            border-radius: 6px;
-            background: white;
-            color: black;
-            padding: 4px;
-            transition: opacity 0.2s ease, width 0.2s ease;
-        }
-
-            #geheimInput:hover,
-            #geheimInput:focus {
-                opacity: 1;
-                width: 180px;
-                border-color: #888;
-                outline: none;
-            }
-
-    </style>
-</head>
-<body>
-    <div class="menu">
-        <ul id="links">
-            <li>
-                <a href="Passwortgenerator.html">Passwort Genarator</a>
-            </li>
-            <li>
-                <a href="NumberGame.html">Number Game</a>
-            </li>
-            <li>
-                <a href="Temperaturewebsite.html">Temperature Website</a>
-            </li>
-            <li>
-                <a href="Stopwatch.html">Stop Watch</a>
-            </li>
-            <li>
-                <a href="Digitalclock.html">Digital Clock</a>
-            </li>
-            <li>
-                <a href="Calculator.html">Calculator</a>
-            </li>
-            <li>
-                <a href="rockpaparscissors.html">Rock Paper Scissors</a>
-            </li>
-            <li>
-                <a href="ShoppingList_mit_Datum_und_Laden.html">Shopping List</a>
-            </li>
-            <li>
-                <a href="Rezept.html">Rezept</a>
-            </li>
-            <li>
-                <a href="Schule/Schule_index.html">Schule Index</a>
-            </li>
-        </ul>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity Web Player | Space Shooter</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container" class="unity-desktop">
+      <div id="unity-fullscreen-container">
+        <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
+        <div id="unity-loading-container">
+          <div id="unity-loading-bar">
+            <div id="unity-logo"></div>
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="unity-warning"> </div>
+      <div id="unity-footer">
+        <div id="unity-logo-title-footer"></div>
+        <div id="unity-fullscreen-button"></div>
+        <div id="unity-build-title">Space Shooter</div>
+      </div>
     </div>
-    <label id="countlabel">0</label>
-    <div id="Btncontainer">
-        <button id="decreaseBtn" onclick="decreaseCount()" class="buttons">decrease</button>
-        <button id="resetBtn" onclick="resetCount()" class="buttons">reset</button>
-        <button id="increaseBtn" onclick="increaseCount()" class="buttons">increase</button>
-    </div>
-
-    <div id="nachricht">
-
-    </div>
-
-    <br>
-
-    <input type="password" id="geheimInput" placeholder="Geheimer Code">
-
     <script>
+      let canvas = document.querySelector("#unity-canvas");
+      let fullscreenContainer = document.querySelector("#unity-fullscreen-container");
 
-const geheimCode = "123";
-const supergeheimCode = "321";
-const geheimInput = document.getElementById("geheimInput");
-const nachricht = document.getElementById("nachricht");
-let isGeheimerModus = false;
-let isSuperGeheimerModus = false;
-
-let count = 0;
-
-// Counter
-const countLabel = document.getElementById("countlabel");
-
-function increaseCount() {
-            count++;
-            countLabel.textContent = count;
-}
-
-function decreaseCount() {
-            count--;
-            countLabel.textContent = count;
-}
-
-function resetCount() {
-            count = 0;
-            countLabel.textContent = count;
-}
-
-        function SetsecretCode(newCode) {
-            geheimCode = String(newCode);
+      // Shows a temporary message banner/ribbon for a few seconds, or
+      // a permanent error message on top of the canvas if type=='error'.
+      // If type=='warning', a yellow highlight color is used.
+      // Modify or remove this function to customize the visually presented
+      // way that non-critical warnings and error messages are presented to the
+      // user.
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? 'block' : 'none';
         }
-
-// Geheimer Modus
-geheimInput.addEventListener("input", function () {
-            if (geheimInput.value === geheimCode) {
-                document.body.classList.add("geheim");
-                secretFunction();
-            }else if(geheimInput.value === supergeheimCode) {
-                document.body.classList.add("geheim");
-                superSecretFunktion();
-            }
-            else {
-                document.body.classList.remove("geheim");
-                nachricht.innerHTML = "";
-            }
-});
-        
-
-function secretFunction() {
-            alert("Geheimer Modus aktiviert!");
-
-            nachricht.innerHTML = `
-                <button id="geheimerButton" class="geheimer-button" onclick="addCount()">Geheimer Button</button>
-            `;
-}
-
-function cheat() {
-            count += 100;
-            countLabel.textContent = count;
-
-            if (count >= 100 && count < 200 && !isGeheimerModus) {
-                document.getElementById("links").innerHTML +=
-                    '<li><a href="Secret_Page.html">Geheime Seite</a></li>';
-                isGeheimerModus = true;
-            }
-
-            if (count >= 200 && !isSuperGeheimerModus) {
-                document.getElementById("links").innerHTML +=
-                    '<li><a href="Super_Secret_Page.html">Super Geheime Seite</a></li>';
-                isSuperGeheimerModus = true;
-            }
-}
-
-function addCount() {
-            count++;
-            countLabel.textContent = count;
-
-            if (count >= 100 && !isGeheimerModus) {
-                document.getElementById("links").innerHTML +=
-                    '<li><a href="Secret_Page.html">Geheime Seite</a></li>';
-                isGeheimerModus = true;
-            }
-
-            if (count >= 200 && !isSuperGeheimerModus) {
-                document.getElementById("links").innerHTML +=
-                    '<li><a href="Super_Secret_Page.html">Super Geheime Seite</a></li>';
-                isSuperGeheimerModus = true;
-            }
-}
-        function superSecretFunktion(){
-            alert("Super Geheimer Modus aktiviert!");
-
-            nachricht.innerHTML = `
-                Super Secret Mode activeded
-            `;
+        var div = document.createElement('div');
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        else {
+          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          setTimeout(function() {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
         }
+        updateBannerVisibility();
+      }
 
-        
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/meine webseiten.loader.js";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/meine webseiten.data.br",
+        frameworkUrl: buildUrl + "/meine webseiten.framework.js.br",
+        codeUrl: buildUrl + "/meine webseiten.wasm.br",
+        streamingAssetsUrl: "StreamingAssets",
+
+        // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
+        // you can pass fullscreenElementID: "my-unity-fullscreen-container-id", in this configuration field to
+        // explicitly point to the element tree root that is displayed in fullscreen mode.
+        fullscreenElementID: "unity-fullscreen-container",
+
+        companyName: "PaulGames",
+        productName: "Space Shooter",
+        productVersion: "1.0",
+        showBanner: unityShowBanner,
+        // errorHandler: function(err, url, line) {
+        //    alert("error " + err + " occurred at line " + line);
+        //    // Return 'true' if you handled this error and don't want Unity
+        //    // to process it further, 'false' otherwise.
+        //    return true;
+        // },
+      };
+
+      // By default, Unity keeps WebGL canvas render target size matched with
+      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
+      // Set this to false if you want to decouple this synchronization from
+      // happening inside the engine, and you would instead like to size up
+      // the canvas DOM size and WebGL render target sizes yourself.
+      // config.matchWebGLToCanvasSize = false;
+
+      // If you would like all file writes inside Unity Application.persistentDataPath
+      // directory to automatically persist so that the contents are remembered when
+      // the user revisits the site the next time, uncomment the following line:
+      // config.autoSyncPersistentDataPath = true;
+      // This autosyncing is currently not the default behavior to avoid regressing
+      // existing user projects that might rely on the earlier manual
+      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
+      // expected to change.
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        // Mobile device style: fill the whole browser client area with the game canvas:
+
+        var meta = document.createElement('meta');
+        meta.name = 'viewport';
+        meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
+        document.getElementsByTagName('head')[0].appendChild(meta);
+        document.querySelector("#unity-container").className = "unity-mobile";
+        canvas.className = "unity-mobile";
+
+        // To lower canvas resolution on mobile devices to gain some
+        // performance, uncomment the following line:
+        // config.devicePixelRatio = 1;
+
+
+      } else {
+        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
+        fullscreenContainer.style.width = "960px";
+        fullscreenContainer.style.height = "600px";
+      }
+
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        const loadingContainer = document.querySelector("#unity-loading-container");
+        const progressBarFull = document.querySelector("#unity-progress-bar-full");
+
+        createUnityInstance(canvas, config, (progress) => {
+          if (progress < 1) {
+            loadingContainer.style.display = "block";
+            progressBarFull.style.width = 100 * progress + "%";
+          } else {
+            loadingContainer.style.display = "none";
+          }
+        }).then((unityInstance) => {
+                document.querySelector("#unity-fullscreen-button").onclick = () => {
+                  unityInstance.SetFullscreen(1);
+                };
+
+              }).catch((message) => {
+                alert(message);
+              });
+            };
+
+      document.body.appendChild(script);
 
     </script>
-</body>
+  </body>
 </html>
